@@ -6,6 +6,7 @@
 - **Unread mail stands out in the list.** An unread email's sender and subject are now bolder than a read one's, and its subject as bright as the sender, so new mail shows at a glance. On one-line rows, a faint dash separates the subject from the start of the email. Thanks, [kwinchester531](https://github.com/kwinchester531).
 
 ### Fixed
+- **An account that can't be checked no longer empties All inboxes.** When one account couldn't be checked in time, for example on a busy computer, its mail left the list and All inboxes could show Inbox zero with mail still in it. Its emails now stay in the list as they were until it can be checked again.
 - **A reply you just sent shows as it went.** Sending a reply right after a change, such as taking its signature off, could show the draft saved before that change in the conversation, as if it were the message, until you opened it again. The email itself went out as you wrote it. The conversation now leaves your draft out while the reply waits to go and shows the sent message as soon as it's sent.
 
 ## [0.1.72] - 2026-12-18

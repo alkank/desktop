@@ -2447,6 +2447,7 @@ impl Nimbra {
             first_error: None,
             listed: false,
             carried: HashSet::new(),
+            unchecked: HashSet::new(),
         };
         cx.spawn(async move |this, cx| {
             let executor = cx.background_executor().clone();
@@ -2572,6 +2573,9 @@ impl Nimbra {
             if let Ok((_, _, true)) = &result {
                 refilled.push(id.clone());
             }
+            if result.is_err() {
+                listing.unchecked.insert(id.clone());
+            }
             if result.is_ok() {
                 fresh.insert(id.clone());
                 self.every_reached
@@ -2693,10 +2697,12 @@ impl Nimbra {
         }
         if !listing.listed {
             let mut rows = rows;
-            if search || !done {
+            if search || !done || !listing.unchecked.is_empty() {
                 // Some accounts are still to answer: their rows from before stay on screen
                 // until they do, rather than leaving the list for a moment. In a search,
                 // the kept mail's hits of an account stay until its server has answered.
+                // One that could not be checked keeps the rows it had: a busy computer or
+                // server never empties the list.
                 let waiting: Vec<Mail> = self
                     .listed()
                     .into_iter()
@@ -2707,6 +2713,7 @@ impl Nimbra {
                             done,
                             answering.contains(id),
                             self.search_heard_from(listing.check, id),
+                            listing.unchecked.contains(id),
                         )
                     })
                     .collect();
@@ -4292,6 +4299,9 @@ struct EveryListing {
     /// The accounts whose rows from before stayed on screen when the first answers went
     /// in, as they had not answered yet: replaced by what they answer, kept if they fail.
     carried: HashSet<String>,
+    /// The accounts that could not be checked (an error, or out of time): their rows from
+    /// before stay on screen (`listing::earlier_rows_stay`).
+    unchecked: HashSet<String>,
 }
 
 /// One account's part of every account's `view` from its kept mail: its change feed
