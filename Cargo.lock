@@ -3489,7 +3489,7 @@ dependencies = [
 [[package]]
 name = "imap-proto"
 version = "0.16.7"
-source = "git+https://github.com/nimbra-mail/core?rev=9cab7ad39a32652c16d8659fb72ef606de661f19#9cab7ad39a32652c16d8659fb72ef606de661f19"
+source = "git+https://github.com/nimbra-mail/core?rev=d373db15da08f28b52a41b9d04fe4eb2a7dbce20#d373db15da08f28b52a41b9d04fe4eb2a7dbce20"
 dependencies = [
  "nom 7.1.3",
 ]
@@ -4315,8 +4315,8 @@ dependencies = [
 
 [[package]]
 name = "nimbra-core"
-version = "0.1.99"
-source = "git+https://github.com/nimbra-mail/core?tag=v0.1.99#9cab7ad39a32652c16d8659fb72ef606de661f19"
+version = "0.1.100"
+source = "git+https://github.com/nimbra-mail/core?tag=v0.1.100#d373db15da08f28b52a41b9d04fe4eb2a7dbce20"
 dependencies = [
  "anyhow",
  "apple-native-keyring-store",
