@@ -137,7 +137,7 @@ reading-aside-in-trash-or-spam =
     }
 reading-aside-show = Göster
 reading-message-deleted = Silindi
-reading-message-in-spam = Spam'de
+reading-message-in-spam = Spam’de
 reading-aside-hide = Gizle
 # The line standing for the folded middle of a long conversation.
 reading-hidden-messages =

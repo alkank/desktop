@@ -36,7 +36,7 @@ list-select = Seç
 list-deselect = Seçimi kaldır
 list-saving-to-drafts = Taslaklara kaydediliyor
 list-scheduled-to-send = Gönderilmek üzere planlandı
-list-remind-if-no-reply = 3 gün içinde yanıt gelmezse hatırlat
+list-remind-if-no-reply = 3 gün içinde yanıt gelmezse anımsat
 
 ## Pull to refresh
 
@@ -79,7 +79,7 @@ list-empty-unlisted-line = Geri kalanı kontrol edilemedi. Yeniden denemek için
 list-empty-title = { $mailbox } boş
 list-empty-snoozed-line = Bir görüşmeyi sonraya bırakmak için üzerindeyken H tuşuna basın.
 list-empty-scheduled-line = Daha sonra gönder ile gönderdiğiniz iletiler gidene kadar burada bekler.
-list-empty-reminders-line = Kimse yanıt vermediğinde haber almak için H tuşuna basıp “Yanıt gelmezse hatırlat”ı seçin.
+list-empty-reminders-line = Kimse yanıt vermediğinde haber almak için H tuşuna basıp “Yanıt gelmezse anımsat”ı seçin.
 list-empty-line = Görüşmeler burada görünecek.
 
 ## Beside the list, before a conversation is opened
