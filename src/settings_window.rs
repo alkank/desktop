@@ -3506,8 +3506,9 @@ impl SettingsWindow {
         let n = self.owner.read(cx);
         let conversations = n.settings.conversations;
         let several_accounts = n.settings.on_accounts().count() > 1;
-        let (theme, colors, size, zoom, newest_first, subject_own_line, look) = (
+        let (theme, dark_emails, colors, size, zoom, newest_first, subject_own_line, look) = (
             n.settings.theme,
+            n.settings.dark_emails,
             n.settings.theme_colors,
             n.settings.reader_text,
             // The size drawn at: what was picked, or the largest that fits below it.
@@ -3878,6 +3879,17 @@ impl SettingsWindow {
                     cx.refresh_windows();
                 })),
         );
+        // Under the theme, as part of how the dark one looks: light emails darkened with it
+        // (`dark_mail.js`, on every platform), or left as their senders made them.
+        let dark_emails_row = self.toggle(
+            t,
+            "dark-emails",
+            &t!("settings-dark-emails"),
+            &t!("settings-dark-emails-detail"),
+            dark_emails,
+            cx,
+            |n| n.settings.dark_emails = !n.settings.dark_emails,
+        );
         let row_buttons = self.row_buttons(t, cx);
         let pictures = self.profile_pictures(t, cx);
         // Only the Mac's Dock takes another icon from a running app: Windows' shortcuts and a
@@ -3890,7 +3902,7 @@ impl SettingsWindow {
             )
         });
         [
-            group(t, Some(&t!("settings-theme")), vec![tiles]),
+            group(t, Some(&t!("settings-theme")), vec![tiles, dark_emails_row]),
             group(
                 t,
                 Some(&t!("settings-colors")),
@@ -4726,11 +4738,10 @@ impl SettingsWindow {
 
     fn reading(&mut self, t: &Theme, cx: &mut Context<Self>) -> Vec<AnyElement> {
         let n = self.owner.read(cx);
-        let (mark, original, images, dark_emails, reader_images) = (
+        let (mark, original, images, reader_images) = (
             n.settings.mark_read,
             n.settings.original_view,
             n.settings.load_images,
-            n.settings.dark_emails,
             n.settings.reader_images,
         );
         let mark_label = t!("settings-mark-read");
@@ -4758,7 +4769,7 @@ impl SettingsWindow {
                 |n, i| n.settings.mark_read = [MarkRead::Open, MarkRead::Delay, MarkRead::Never][i],
             ),
         );
-        let mut rows = vec![
+        let rows = vec![
             mark_row,
             self.toggle(
                 t,
@@ -4797,21 +4808,6 @@ impl SettingsWindow {
                 },
             ),
         ];
-        // Darkening needs WebKit (see webview.rs), so the switch is only where it works.
-        if cfg!(target_os = "macos") {
-            rows.insert(
-                2,
-                self.toggle(
-                    t,
-                    "dark-emails",
-                    &t!("settings-dark-emails"),
-                    &t!("settings-dark-emails-detail"),
-                    dark_emails,
-                    cx,
-                    |n| n.settings.dark_emails = !n.settings.dark_emails,
-                ),
-            );
-        }
         let mut out = vec![group(t, None, rows)];
         out.extend(self.images_from(t, cx));
         out
