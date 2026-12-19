@@ -293,6 +293,11 @@ pub(super) struct SettingsWindow {
     sig_chips_measured: bool,
     /// The signature (id) whose picture is being read and prepared.
     sig_picture_busy: Option<String>,
+    /// The pictures in the text editor's signature, by the placeholder id the editor holds
+    /// them by (`nimbra-img:`), as a message's are (`paste_media`).
+    sig_images: HashMap<String, crate::paste_media::InlineImage>,
+    /// Pictures chosen from another tab, put in once the text editor opens.
+    sig_pending_pictures: Vec<crate::paste_media::InlineImage>,
     /// Why the last picture chosen could not be used, for the signature (id) it was for.
     sig_picture_note: Option<(String, SharedString)>,
     /// A signature just made, whose chip the row scrolls to when it is next drawn.
@@ -611,6 +616,8 @@ impl SettingsWindow {
             sig_anchor: Default::default(),
             sig_chips_scroll: gpui::ScrollHandle::new(),
             sig_picture_busy: None,
+            sig_images: HashMap::new(),
+            sig_pending_pictures: Vec::new(),
             sig_picture_note: None,
             sig_scroll_to: None,
             sig_chips_measured: false,
@@ -7171,7 +7178,7 @@ impl SettingsWindow {
                     editor.source(self.sig_session, &text);
                 }
                 SigMode::Preview => editor.preview(&crate::signature::for_display(&full)),
-                SigMode::Text => editor.load(self.sig_session, &html, "", false),
+                SigMode::Text => self.load_signature_text(self.sig_session, &html),
             }
             if std::mem::take(&mut self.sig_reveal) {
                 editor.reveal();
@@ -7199,6 +7206,7 @@ impl SettingsWindow {
             EditorEvent::Ready => {
                 if let Some(editor) = &self.sig_editor {
                     editor.tab_leaves();
+                    editor.signature_pictures(true);
                 }
                 self.sig_editor_ready = true;
                 self.sig_loaded = None;
@@ -7220,13 +7228,7 @@ impl SettingsWindow {
                 ..
             } if session == self.sig_session => {
                 if let Some((id, SigMode::Text)) = loaded {
-                    let html = crate::signature::clean_simple(&html);
-                    // Empty lines alone are no signature: messages get none.
-                    let html = if crate::signature::to_text(&html).trim().is_empty() {
-                        String::new()
-                    } else {
-                        html
-                    };
+                    let html = self.signature_from_text(&html);
                     self.sig_ai_edited(&id);
                     self.change_signature(&id, cx, |s| s.html = html);
                 }
@@ -7246,7 +7248,8 @@ impl SettingsWindow {
                     editor.insert_plain(&text);
                 }
             }
-            EditorEvent::Paste { .. } => {}
+            EditorEvent::Paste { .. } => self.paste_into_signature(cx),
+            EditorEvent::Dropped { paths, at } => self.drop_on_signature(paths, at, cx),
             EditorEvent::Focused => {
                 self.sig_parked = false;
                 self.pending_focus = Some(self.sig_editor_focus.clone());

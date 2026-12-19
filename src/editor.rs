@@ -359,6 +359,9 @@ fn page(nonce: &str) -> String {
         ("__IMAGE_SMALL__", t!("compose-image-small")),
         ("__IMAGE_FIT__", t!("compose-image-fit")),
         ("__IMAGE_ORIGINAL__", t!("compose-image-original")),
+        ("__IMAGE_FULL__", t!("compose-image-full")),
+        ("__IMAGE_BESIDE__", t!("compose-image-beside")),
+        ("__IMAGE_INLINE__", t!("compose-image-inline")),
         ("__IMAGE_ALT__", t!("compose-image-alt")),
         ("__IMAGE_ALT_EDIT__", t!("compose-image-alt-edit")),
         (
@@ -580,6 +583,12 @@ mod platform {
             self.call("allowImages", &[on.into()]);
         }
 
+        /// A signature's pictures (Settings' signature editor): centred on their line, as
+        /// the engine writes them, and one may stand beside the text.
+        pub fn signature_pictures(&self, on: bool) {
+            self.call("signaturePictures", &[on.into()]);
+        }
+
         /// Drops any previously registered inline images from the page's cache.
         pub fn clear_images(&self) {
             self.call("clearImages", &[]);
@@ -717,6 +726,7 @@ mod platform {
         pub fn replace_selection(&self, _: &str) {}
         pub fn replace_body(&self, _: &str) {}
         pub fn allow_images(&self, _: bool) {}
+        pub fn signature_pictures(&self, _: bool) {}
         pub fn clear_images(&self) {}
         pub fn put_image(&self, _: &str, _: &str) {}
         pub fn insert_image(&self, _: &str, _: &str, _: Option<(f32, f32)>, _: Option<&str>) {}
@@ -836,6 +846,12 @@ mod drawn {
 
         pub fn allow_images(&self, on: bool) {
             self.call("allowImages", &[on.into()]);
+        }
+
+        /// A signature's pictures (Settings' signature editor): centred on their line, as
+        /// the engine writes them, and one may stand beside the text.
+        pub fn signature_pictures(&self, on: bool) {
+            self.call("signaturePictures", &[on.into()]);
         }
 
         pub fn clear_images(&self) {

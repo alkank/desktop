@@ -381,22 +381,12 @@ settings-signature-placeholder = Napisz swój podpis…
 # The signature's picture (a logo), in rows under its editor. It is sent inside each
 # message, not as an attachment.
 settings-signature-picture = Obraz
-settings-signature-picture-detail = Logo lub zdjęcie: PNG, JPEG, GIF albo WebP. Trafia do treści każdej wiadomości, nie jako załącznik.
+settings-signature-picture-detail = Logo lub zdjęcie: PNG, JPEG, GIF albo WebP. Trafia do treści każdej wiadomości, nie jako załącznik. Trafia w miejsce kursora: przeciągnij, aby je przenieść, i kliknij, aby zmienić rozmiar.
 settings-signature-picture-add = Dodaj obraz…
-settings-signature-picture-change = Zmień…
 # On the button while the chosen file is being prepared.
 settings-signature-picture-adding = Dodawanie…
-settings-signature-picture-remove = Usuń obraz
 # The Open dialog's button.
 settings-signature-picture-prompt = Wybierz
-# Where the picture goes, and how large it is shown.
-settings-signature-picture-placement = Położenie
-settings-signature-picture-beside = Obok tekstu
-settings-signature-picture-above = Nad tekstem
-settings-signature-picture-size = Rozmiar
-settings-signature-picture-small = Mały
-settings-signature-picture-medium = Średni
-settings-signature-picture-large = Duży
 # Why the file chosen could not be the picture.
 settings-signature-picture-unreadable = Nie udało się odczytać pliku.
 settings-signature-picture-too-large = Ten plik ma ponad 10 MB. Wybierz mniejszy.

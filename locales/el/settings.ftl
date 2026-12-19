@@ -374,22 +374,12 @@ settings-signature-placeholder = Γράψτε την υπογραφή σας…
 # The signature's picture (a logo), in rows under its editor. It is sent inside each
 # message, not as an attachment.
 settings-signature-picture = Εικόνα
-settings-signature-picture-detail = Ένα λογότυπο ή μια φωτογραφία: PNG, JPEG, GIF ή WebP. Μπαίνει μέσα σε κάθε μήνυμα, όχι ως συνημμένο.
+settings-signature-picture-detail = Ένα λογότυπο ή μια φωτογραφία: PNG, JPEG, GIF ή WebP. Μπαίνει μέσα σε κάθε μήνυμα, όχι ως συνημμένο. Μπαίνει στη θέση του δρομέα: σύρετέ το για να το μετακινήσετε και πατήστε το για να αλλάξετε το μέγεθός του.
 settings-signature-picture-add = Προσθήκη εικόνας…
-settings-signature-picture-change = Αλλαγή…
 # On the button while the chosen file is being prepared.
 settings-signature-picture-adding = Προσθήκη…
-settings-signature-picture-remove = Αφαίρεση εικόνας
 # The Open dialog's button.
 settings-signature-picture-prompt = Επιλογή
-# Where the picture goes, and how large it is shown.
-settings-signature-picture-placement = Θέση
-settings-signature-picture-beside = Δίπλα στο κείμενο
-settings-signature-picture-above = Πάνω από το κείμενο
-settings-signature-picture-size = Μέγεθος
-settings-signature-picture-small = Μικρό
-settings-signature-picture-medium = Μεσαίο
-settings-signature-picture-large = Μεγάλο
 # Why the file chosen could not be the picture.
 settings-signature-picture-unreadable = Δεν ήταν δυνατή η ανάγνωση του αρχείου.
 settings-signature-picture-too-large = Αυτό το αρχείο ξεπερνά τα 10 MB. Επιλέξτε ένα μικρότερο.

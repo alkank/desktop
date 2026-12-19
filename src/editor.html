@@ -11,7 +11,14 @@ html, body { margin: 0; min-height: 100%; background: var(--bg); color: var(--te
 body { font: 15px/1.6 Geist, -apple-system, BlinkMacSystemFont, sans-serif; -webkit-font-smoothing: antialiased; }
 #wrap { box-sizing: border-box; max-width: var(--max); margin: 0 auto; padding: var(--pad) var(--side, 20px) 28px; }
 #editor { outline: none; overflow-wrap: break-word; caret-color: var(--accent); }
-#editor:empty::before { content: attr(data-placeholder); color: var(--dim); pointer-events: none; }
+/* An empty field's hint, over its first line rather than in it: generated text on the
+   line puts WebKit's cursor beside it off the line's baseline. Left out of the line, the
+   field is an empty line like any other, its cursor where typing starts. The editor is
+   blank (`blank()`) with nothing in it or only the empty line WebKit leaves when
+   everything is deleted. */
+#editor, #source { position: relative; }
+#editor.blank { min-height: 1lh; }
+#editor.blank::before, #source:empty::before { content: attr(data-placeholder); position: absolute; top: 0; left: 0; right: 0; color: var(--dim); pointer-events: none; }
 #editor a, #quote a { color: var(--link, var(--accent)); }
 /* Highlighted text reads dark on its colour, as it does for whoever gets it. */
 #editor [style*="background-color"], #signature [style*="background-color"] { color: #202124; }
@@ -21,6 +28,10 @@ body { font: 15px/1.6 Geist, -apple-system, BlinkMacSystemFont, sans-serif; -web
 #editor blockquote:not([style]), #editor blockquote[style*="border-left"] { margin: 0 0 0 2px; padding-left: 12px; border-left: 2px solid var(--line); color: var(--dim); }
 #editor ul, #editor ol { padding-left: 24px; margin: 4px 0; }
 #editor img { max-width: 100%; height: auto; border-radius: 4px; }
+/* A signature's pictures (Settings' signature editor, `signaturePictures`) stand in the
+   middle of their line, as the engine writes them; a message's stay on the baseline. */
+.sigpics #editor img { vertical-align: middle; }
+#editor table { border-collapse: collapse; }
 /* A width of its own (a size picked under it) holds, past the message's edge too. */
 #editor img[width] { max-width: none; }
 /* Picked alone, it shows its frame instead of the selection's tint; in a wider selection
@@ -33,7 +44,6 @@ body { font: 15px/1.6 Geist, -apple-system, BlinkMacSystemFont, sans-serif; -web
 #editor .sig { color: var(--dim); }
 ::selection { background: color-mix(in srgb, var(--accent) 35%, transparent); }
 #source { display: none; outline: none; min-height: 160px; white-space: pre-wrap; overflow-wrap: anywhere; caret-color: var(--accent); font: 12.5px/1.6 ui-monospace, SFMono-Regular, Menlo, monospace; tab-size: 2; }
-#source:empty::before { content: attr(data-placeholder); color: var(--dim); pointer-events: none; }
 #sighandle { display: none; align-items: center; gap: 6px; margin-top: 14px; padding: 2px 6px 2px 0; border: 0; border-radius: 6px; background: transparent; color: var(--dim); font: inherit; font-size: 12px; line-height: 16px; cursor: pointer; opacity: .75; }
 #sighandle:hover { opacity: 1; }
 #sighandle .dash { width: 22px; height: 1px; background: var(--line); }
@@ -64,7 +74,10 @@ body { font: 15px/1.6 Geist, -apple-system, BlinkMacSystemFont, sans-serif; -web
 #signature table { border-collapse: collapse; }
 #signature img { display: none; }
 /* At the size its width and height give it, as it is sent; its own size without them. */
-#signature img.nimbra-picture { display: inline-block; max-width: 100%; max-height: 160px; object-fit: contain; vertical-align: middle; }
+#signature img.nimbra-picture { display: inline-block; max-width: 100%; max-height: 160px; object-fit: contain; }
+/* One given a size (sized in the editor, Full width too) is shown at it, as it is sent;
+   the cap is for one that came without. */
+#signature img.nimbra-picture[width] { max-height: none; height: auto; }
 .nimbra-image { display: inline-block; padding: 0 6px; border: 1px solid var(--line) !important; border-radius: 4px; font-size: 11px; line-height: 16px; white-space: nowrap; }
 #more { display: none; margin-top: 12px; padding: 0 8px; border: 1px solid var(--line); border-radius: 6px; background: transparent; color: var(--dim); font: inherit; line-height: 18px; cursor: pointer; transition: color .12s, background-color .12s, border-color .12s; }
 #more:hover { color: var(--text); border-color: color-mix(in srgb, var(--text) 28%, transparent); background: color-mix(in srgb, var(--text) 7%, transparent); }
@@ -87,6 +100,8 @@ a[data-nimbra-dim] { color: var(--link, var(--accent)) !important; }
 #linkpop .sep, #imgbar .sep { color: var(--line); }
 /* A picture in the message, picked: a frame with a handle at each corner to size it by
    dragging, and under it its sizes, alt text and Remove (Gmail's). */
+/* The Beside/Inline button and its bar, spaced as the bar's own (Settings' signature editor). */
+#imgplace { display: contents; }
 #imgbar button.on { color: var(--text); font-weight: 700; cursor: default; text-decoration: none; }
 #dropcaret { position: fixed; display: none; width: 2px; margin-left: -1px; background: var(--accent); pointer-events: none; }
 #dropcaret.open { display: block; }
@@ -139,7 +154,7 @@ a[data-nimbra-dim] { color: var(--link, var(--accent)) !important; }
 <div id="dropcaret"></div>
 <div id="textcaret"></div>
 <div id="imgframe"><i class="nw"></i><i class="ne"></i><i class="sw"></i><i class="se"></i></div>
-<div id="imgbar"><button data-size="small">__IMAGE_SMALL__</button><span class="sep">|</span><button data-size="fit">__IMAGE_FIT__</button><span class="sep">|</span><button data-size="original">__IMAGE_ORIGINAL__</button><span class="sep">|</span><button id="imgalt" data-add="__IMAGE_ALT__" data-edit="__IMAGE_ALT_EDIT__">__IMAGE_ALT__</button><span class="sep">|</span><button id="imgremove">__IMAGE_REMOVE__</button></div>
+<div id="imgbar"><button data-size="small">__IMAGE_SMALL__</button><span class="sep">|</span><button data-size="fit">__IMAGE_FIT__</button><span class="sep">|</span><button data-size="original">__IMAGE_ORIGINAL__</button><span class="sep">|</span><button data-size="full">__IMAGE_FULL__</button><span class="sep">|</span><span id="imgplace"><button data-beside="__IMAGE_BESIDE__" data-inline="__IMAGE_INLINE__"></button><span class="sep">|</span></span><button id="imgalt" data-add="__IMAGE_ALT__" data-edit="__IMAGE_ALT_EDIT__">__IMAGE_ALT__</button><span class="sep">|</span><button id="imgremove">__IMAGE_REMOVE__</button></div>
 <div id="fontmenu" class="menu">
   <button data-font="Arial, Helvetica, sans-serif" style="font-family: Arial, Helvetica, sans-serif">__FONT_SANS__</button>
   <button data-font="'Times New Roman', Times, serif" style="font-family: 'Times New Roman', Times, serif">__FONT_SERIF__</button>
@@ -183,6 +198,9 @@ a[data-nimbra-dim] { color: var(--link, var(--accent)) !important; }
   // Inline pasted images are enabled only in the message composer, never in Settings'
   // signature text editor (which strips non-remote images on save).
   let allowImages = false;
+  // A signature's pictures (Settings' signature editor): centred on their line, and one may
+  // stand beside the text after it (`beside`).
+  let sigPictures = false;
   const images = new Map();
   const DATA_IMG = /^data:image\/(png|jpeg|jpg|gif|webp);base64,[A-Za-z0-9+\/=]+$/i;
   const REF_IMG = /^nimbra-img:([a-z0-9_-]{1,64})$/i;
@@ -250,6 +268,24 @@ a[data-nimbra-dim] { color: var(--link, var(--accent)) !important; }
     const value = (href || '').trim();
     return /^(https?:|mailto:)/i.test(value) ? value : null;
   };
+  // A picture beside the text: a table of one row, the picture's cell and the text's
+  // (the engine's `signature::beside`, the only table the text editor keeps).
+  function besideTable() {
+    const table = document.createElement('table');
+    for (const [name, value] of [['border', '0'], ['cellpadding', '0'], ['cellspacing', '0']]) table.setAttribute(name, value);
+    const row = table.appendChild(document.createElement('tbody')).appendChild(document.createElement('tr'));
+    for (const pad of ['16px', '']) {
+      const cell = row.appendChild(document.createElement('td'));
+      cell.setAttribute('valign', 'middle');
+      if (pad) cell.style.paddingRight = pad;
+    }
+    return table;
+  }
+  // The picture's cell and the text's, when `table` is laid out so: one row of two cells.
+  function besideCells(table) {
+    const rows = table.rows;
+    return rows && rows.length === 1 && rows[0].cells.length === 2 ? Array.from(rows[0].cells) : null;
+  }
   function clean(html) {
     // An inert document: nothing in it runs or loads while it is parsed.
     const doc = document.implementation.createHTMLDocument('');
@@ -281,6 +317,16 @@ a[data-nimbra-dim] { color: var(--link, var(--accent)) !important; }
             }
             into.appendChild(img);
           }
+        } else if (node.nodeType === 1 && node.tagName === 'TABLE' && sigPictures && besideCells(node)) {
+          // A picture beside the text, laid out again as the page lays it out; any other
+          // table is taken apart, its contents kept.
+          const [pictureCell, textCell] = besideCells(node);
+          const laid = besideTable();
+          const [toPicture, toText] = besideCells(laid);
+          walk(pictureCell, toPicture);
+          walk(textCell, toText);
+          if (toPicture.querySelector('img')) into.appendChild(laid);
+          else { walk(pictureCell, into); walk(textCell, into); }
         } else if (node.nodeType === 1 && !DROP.has(node.tagName)) {
           const href = node.tagName === 'A' ? safeHref(node.getAttribute('href')) : null;
           // A link to anywhere else keeps its text but stops being a link.
@@ -398,6 +444,8 @@ a[data-nimbra-dim] { color: var(--link, var(--accent)) !important; }
   document.addEventListener('copy', copied);
   document.addEventListener('cut', copied);
   const changed = () => post({ t: 'change', s: session, html: written(), text: editor.innerText });
+  // No text and no picture: its hint shows.
+  const blank = () => editor.classList.toggle('blank', !editor.textContent.trim() && !editor.querySelector('img, li, hr, table'));
   const state = () => post({
     t: 'state',
     s: session,
@@ -411,8 +459,10 @@ a[data-nimbra-dim] { color: var(--link, var(--accent)) !important; }
     re: document.queryCommandEnabled('redo'),
   });
 
-  // Back from Settings' Preview: the signature can be edited again.
+  // Back from Settings' Preview: the signature can be edited again, and the Preview's
+  // copy of it goes (Settings' Text tab edits it in the editor itself).
   function leavePreview() {
+    if (sigbox.classList.contains('preview')) sigbox.style.display = 'none';
     sig.contentEditable = 'true';
     sigbox.classList.remove('preview');
   }
@@ -721,13 +771,20 @@ a[data-nimbra-dim] { color: var(--link, var(--accent)) !important; }
   // whole on a phone and on a computer alike.
   const BEST_FIT = 600;
   // Its width at each size: Original is its own, Best fit no wider than that or the
-  // message, Small a third of Best fit.
+  // message, Small a third of Best fit, Full width the message's width wherever it is
+  // read (sent as a share of it, not in points).
+  const FULL = '100%';
   function widths(img) {
     const own = img.naturalWidth || img.width;
     const fit = Math.min(own, BEST_FIT, editor.clientWidth);
-    return { original: own, fit, small: Math.min(own, Math.max(64, Math.round(fit / 3))) };
+    return { original: own, fit, small: Math.min(own, Math.max(64, Math.round(fit / 3))), full: FULL };
   }
   function sizeTo(img, width) {
+    if (width === FULL) {
+      img.setAttribute('width', FULL);
+      img.removeAttribute('height');
+      return;
+    }
     const w = Math.max(16, Math.round(width));
     img.setAttribute('width', w);
     if (img.naturalWidth) img.setAttribute('height', Math.round(w * img.naturalHeight / img.naturalWidth));
@@ -751,19 +808,32 @@ a[data-nimbra-dim] { color: var(--link, var(--accent)) !important; }
   function place() {
     if (!picked || !picked.isConnected) return pick(null);
     const rect = picked.getBoundingClientRect();
+    // Scrolled out of sight: its frame and bar go too, rather than sit at the view's edge.
+    const seen = rect.bottom > 0 && rect.top < window.innerHeight;
+    frame.classList.toggle('open', seen);
+    imgbar.classList.toggle('open', seen);
+    if (!seen) return;
     Object.assign(frame.style, { left: rect.left + 'px', top: rect.top + 'px', width: rect.width + 'px', height: rect.height + 'px' });
     frame.classList.add('open');
     const sizes = widths(picked);
     const now = Math.round(rect.width);
+    const full = picked.getAttribute('width') === FULL;
     for (const button of imgbar.querySelectorAll('[data-size]')) {
-      button.classList.toggle('on', Math.abs(sizes[button.dataset.size] - now) <= 1);
+      const size = sizes[button.dataset.size];
+      button.classList.toggle('on', size === FULL ? full : !full && Math.abs(size - now) <= 1);
     }
+    const placeGroup = document.getElementById('imgplace');
+    placeGroup.style.display = sigPictures ? '' : 'none';
+    const placeButton = placeGroup.querySelector('button');
+    placeButton.textContent = besideOf(picked) ? placeButton.dataset.inline : placeButton.dataset.beside;
     const altButton = document.getElementById('imgalt');
     altButton.textContent = altEdited(picked) ? altButton.dataset.edit : altButton.dataset.add;
     imgbar.classList.add('open');
     const below = rect.bottom + 6 + imgbar.offsetHeight <= window.innerHeight;
+    const top = below ? rect.bottom + 6 : rect.top - 6 - imgbar.offsetHeight;
     imgbar.style.left = Math.max(8, Math.min(rect.left, window.innerWidth - imgbar.offsetWidth - 8)) + 'px';
-    imgbar.style.top = (below ? rect.bottom + 6 : Math.max(8, rect.top - 6 - imgbar.offsetHeight)) + 'px';
+    // Always whole in the view: over the picture when neither under nor over it fits.
+    imgbar.style.top = Math.max(8, Math.min(top, window.innerHeight - imgbar.offsetHeight - 8)) + 'px';
     if (popLink) showPop();
   }
   // The picture as the selection: what a link, Remove or typing act on.
@@ -779,6 +849,59 @@ a[data-nimbra-dim] { color: var(--link, var(--accent)) !important; }
     const link = img.parentElement.closest('a');
     return link && editor.contains(link) && link.textContent.trim() === '' && link.querySelectorAll('img').length === 1 ? link : img;
   };
+  // The table `img` stands beside the text in, if it does (in the picture's cell).
+  const besideOf = (img) => {
+    const cell = img.closest('td');
+    const table = cell && cell.closest('table');
+    const cells = table && editor.contains(table) && besideCells(table);
+    return cells && cells[0] === cell ? table : null;
+  };
+  // Beside: the picture and everything after it become the table, the picture in its
+  // first cell and the rest in the second. Inline: the picture on a line of its own again,
+  // the text after it. Each through the editing commands, so Undo takes it back.
+  function placePicture(img) {
+    const id = img.getAttribute('data-nimbra-img');
+    const table = besideOf(img);
+    const range = document.createRange();
+    let html;
+    if (table) {
+      const [pictureCell, textCell] = besideCells(table);
+      html = `<div>${pictureCell.innerHTML}</div>${textCell.innerHTML}`;
+      range.selectNode(table);
+    } else {
+      const whole = wholeOf(img);
+      const rest = document.createRange();
+      rest.setStartAfter(whole);
+      rest.setEnd(editor, editor.childNodes.length);
+      const text = document.createElement('div');
+      text.appendChild(rest.cloneContents());
+      const laid = besideTable();
+      const [pictureCell, textCell] = besideCells(laid);
+      pictureCell.appendChild(whole.cloneNode(true));
+      textCell.innerHTML = text.textContent.trim() || text.querySelector('img') ? text.innerHTML : '<div><br></div>';
+      html = laid.outerHTML;
+      range.setStartBefore(whole);
+      range.setEnd(editor, editor.childNodes.length);
+    }
+    editor.focus();
+    const selection = window.getSelection();
+    selection.removeAllRanges();
+    selection.addRange(range);
+    document.execCommand('insertHTML', false, html);
+    const moved = id && Array.from(editor.querySelectorAll('img[data-nimbra-img]')).find((el) => el.getAttribute('data-nimbra-img') === id);
+    if (moved) pick(moved);
+  }
+  // A table whose picture's cell lost its picture (taken out, or moved away) is no longer
+  // a picture beside the text: its text goes back in line.
+  function tidyBeside() {
+    for (const table of Array.from(editor.querySelectorAll('table'))) {
+      const cells = besideCells(table);
+      if (cells && cells[0].querySelector('img')) continue;
+      const kept = document.createDocumentFragment();
+      for (const cell of Array.from(table.querySelectorAll('td'))) kept.append(...cell.childNodes);
+      table.replaceWith(kept);
+    }
+  }
   // Pressed, a picture is picked; dragged, it moves, with a caret where it will go. The
   // page moves it itself: a web view's own drag hands it to the app as a file.
   const dropCaret = document.getElementById('dropcaret');
@@ -794,39 +917,64 @@ a[data-nimbra-dim] { color: var(--link, var(--accent)) !important; }
     press = { img: event.target, x: event.clientX, y: event.clientY, moving: false, to: null };
   });
   // Where a cursor at `range` stands, one line of text tall: WebKit draws it as tall as its
-  // line, which a picture in it makes as tall as the picture. Text stands at the line's
-  // foot (pictures sit on its baseline), so the cursor does too; `tall`: a picture makes
+  // line, which a picture in it makes as tall as the picture. The cursor spans the text
+  // beside it instead, wherever the line puts that text (at its foot by a picture on the
+  // baseline, in its middle by a signature's centred one); `tall`: a picture makes
   // WebKit's taller.
   const measure = document.createElement('canvas').getContext('2d');
+  // The box of the letter just before the cursor, or just after it: the text's own height
+  // and place on the line.
+  function letterBox(at, offset) {
+    if (at.nodeType !== 3 || !at.length) return null;
+    const letter = document.createRange();
+    const before = offset > 0;
+    letter.setStart(at, before ? offset - 1 : offset);
+    letter.setEnd(at, before ? offset : offset + 1);
+    const box = letter.getBoundingClientRect();
+    return box.height ? { left: before ? box.right : box.left, bottom: box.bottom, height: box.height } : null;
+  }
   function caretBox(range) {
     const at = range.startContainer;
     const style = getComputedStyle(at.nodeType === 1 ? at : at.parentElement);
     const line = parseFloat(style.lineHeight) || parseFloat(style.fontSize) * 1.6 || 24;
-    let rect = at.nodeType === 3 ? range.getClientRects()[0] : null;
+    let rect = letterBox(at, range.startOffset) || (at.nodeType === 3 ? range.getClientRects()[0] : null);
     if (!rect || !rect.height) {
       const next = at.nodeType === 1 ? at.childNodes[range.startOffset] : null;
       const prev = at.nodeType === 1 ? at.childNodes[range.startOffset - 1] : null;
+      // A new, empty line after a line break (Shift-Return) holds no picture: WebKit's own
+      // cursor stands there right.
+      if (prev && prev.nodeName === 'BR' && (!next || next.nodeName === 'BR')) {
+        return { left: 0, top: 0, height: 0, tall: false };
+      }
       const el = (next && next.nodeType === 1 && next.nodeName !== 'BR' ? next : null)
         || (prev && prev.nodeType === 1 ? prev : null) || (at.nodeType === 1 ? at : at.parentElement);
       const box = el.getBoundingClientRect();
       const left = el === prev ? box.right : box.left;
       if (el.tagName === 'IMG') {
-        // A picture stands on the baseline: the cursor spans the text's box about it, as
-        // it does between letters.
+        // The cursor spans the text's box about the line's baseline, as it does between
+        // letters: a picture stands on the baseline, or a centred one has its middle half
+        // the letters' x-height above it.
         measure.font = `${style.fontStyle} ${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
         const metrics = measure.measureText('Hg');
         const size = parseFloat(style.fontSize) || 15;
         const up = metrics.fontBoundingBoxAscent || size;
         const down = metrics.fontBoundingBoxDescent || size * 0.25;
-        rect = { left, bottom: box.bottom + down, height: up + down };
+        const xHeight = measure.measureText('x').actualBoundingBoxAscent || size * 0.5;
+        const baseline = getComputedStyle(el).verticalAlign === 'middle'
+          ? box.top + box.height / 2 + xHeight / 2
+          : box.bottom;
+        rect = { left, bottom: baseline + down, height: up + down };
       } else {
         rect = { left, bottom: box.bottom, height: box.height };
       }
     }
     const height = Math.min(rect.height, line);
     const top = rect.bottom - height;
-    // A picture taller than a line beside it.
+    // A picture taller than a line beside it: on the same line, so in the same cell of a
+    // picture beside the text (the picture's own cell is not the text's line).
+    const cell = (at.nodeType === 1 ? at : at.parentElement).closest('td');
     const tall = Array.from(editor.querySelectorAll('img')).some((img) => {
+      if (img.closest('td') !== cell) return false;
       const box = img.getBoundingClientRect();
       return box.height > line + 2 && box.top < top + height && box.bottom > top;
     });
@@ -915,7 +1063,7 @@ a[data-nimbra-dim] { color: var(--link, var(--accent)) !important; }
   document.addEventListener('mousedown', (event) => {
     if (picked && event.target !== picked && !event.target.closest('#imgframe, #imgbar, #altbar, #linkbar, #linkpop')) pick(null);
   });
-  editor.addEventListener('input', () => { if (picked) pick(null); });
+  editor.addEventListener('input', () => { if (picked) pick(null); tidyBeside(); blank(); });
   window.addEventListener('scroll', () => { if (picked) place(); });
   window.addEventListener('resize', () => { if (picked) place(); });
   imgbar.addEventListener('mousedown', (event) => event.preventDefault());
@@ -926,6 +1074,8 @@ a[data-nimbra-dim] { color: var(--link, var(--accent)) !important; }
       sizeTo(picked, widths(picked)[button.dataset.size]);
       changed();
       place();
+    } else if (button.closest('#imgplace')) {
+      placePicture(picked);
     } else if (button.id === 'imgalt') {
       alt.value = picked.getAttribute('alt') || '';
       altbar.style.left = imgbar.style.left;
@@ -1187,9 +1337,13 @@ a[data-nimbra-dim] { color: var(--link, var(--accent)) !important; }
     const PICTURE = /^data:image\/(png|jpeg|gif|webp);base64,[A-Za-z0-9+\/=]+$/;
     for (const node of Array.from(doc.body.querySelectorAll('*'))) {
       if (node.tagName === 'IMG' && node.classList.contains('nimbra-picture') && PICTURE.test(node.getAttribute('src') || '')) {
+        // A signature's own picture stands in the middle of its line, as it is sent
+        // (the engine writes it so); of its style, only that is kept.
+        const middle = node.style.verticalAlign === 'middle';
         for (const attr of Array.from(node.attributes)) {
           if (!['src', 'alt', 'class', 'width', 'height'].includes(attr.name)) node.removeAttribute(attr.name);
         }
+        if (middle) node.style.verticalAlign = 'middle';
         continue;
       }
       if (DROP.has(node.tagName.toUpperCase())) { node.remove(); continue; }
@@ -1287,6 +1441,10 @@ a[data-nimbra-dim] { color: var(--link, var(--accent)) !important; }
     allowImages(on) {
       allowImages = !!on;
     },
+    signaturePictures(on) {
+      sigPictures = !!on;
+      document.body.classList.toggle('sigpics', sigPictures);
+    },
     clearImages() {
       images.clear();
     },
@@ -1337,6 +1495,8 @@ a[data-nimbra-dim] { color: var(--link, var(--accent)) !important; }
       keepCaret();
     },
     load(id, html, quoted, focus) {
+      // A picture picked in the text editor lets go: its frame and bar are the page's own.
+      pick(null);
       session = id;
       saved = null;
       field = null;
@@ -1345,6 +1505,7 @@ a[data-nimbra-dim] { color: var(--link, var(--accent)) !important; }
       source.style.display = 'none';
       editor.style.display = 'block';
       editor.replaceChildren(clean(html));
+      blank();
       readable(editor);
       // The quote block as it is sent. Its own styles stay out of the page; nothing in it
       // runs or loads (the Content-Security-Policy).
@@ -1374,6 +1535,8 @@ a[data-nimbra-dim] { color: var(--link, var(--accent)) !important; }
     // Settings' Preview: the signature alone, read-only, drawn as the message shows it and
     // as it is sent (a line that holds only a space included).
     preview(html) {
+      // A picture picked in the text editor lets go: its frame and bar are the page's own.
+      pick(null);
       session += 1;
       saved = null;
       field = null;
@@ -1390,6 +1553,8 @@ a[data-nimbra-dim] { color: var(--link, var(--accent)) !important; }
       requestAnimationFrame(() => requestAnimationFrame(() => post({ t: 'painted' })));
     },
     source(id, text) {
+      // A picture picked in the text editor lets go: its frame and bar are the page's own.
+      pick(null);
       leavePreview();
       session = id;
       saved = null;

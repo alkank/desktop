@@ -374,22 +374,12 @@ settings-signature-placeholder = Skriv din signatur…
 # The signature's picture (a logo), in rows under its editor. It is sent inside each
 # message, not as an attachment.
 settings-signature-picture = Bild
-settings-signature-picture-detail = En logotyp eller ett foto: PNG, JPEG, GIF eller WebP. Den ligger i varje meddelande, inte som bilaga.
+settings-signature-picture-detail = En logotyp eller ett foto: PNG, JPEG, GIF eller WebP. Den ligger i varje meddelande, inte som bilaga. Den hamnar vid markören: dra den för att flytta den och klicka på den för att ändra storlek.
 settings-signature-picture-add = Lägg till bild…
-settings-signature-picture-change = Byt…
 # On the button while the chosen file is being prepared.
 settings-signature-picture-adding = Lägger till…
-settings-signature-picture-remove = Ta bort bild
 # The Open dialog's button.
 settings-signature-picture-prompt = Välj
-# Where the picture goes, and how large it is shown.
-settings-signature-picture-placement = Placering
-settings-signature-picture-beside = Bredvid text
-settings-signature-picture-above = Ovanför text
-settings-signature-picture-size = Storlek
-settings-signature-picture-small = Liten
-settings-signature-picture-medium = Mellan
-settings-signature-picture-large = Stor
 # Why the file chosen could not be the picture.
 settings-signature-picture-unreadable = Filen kunde inte läsas.
 settings-signature-picture-too-large = Filen är större än 10 MB. Välj en mindre.

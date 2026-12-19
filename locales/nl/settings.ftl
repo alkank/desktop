@@ -374,22 +374,12 @@ settings-signature-placeholder = Schrijf je handtekening…
 # The signature's picture (a logo), in rows under its editor. It is sent inside each
 # message, not as an attachment.
 settings-signature-picture = Afbeelding
-settings-signature-picture-detail = Een logo of foto: PNG, JPEG, GIF of WebP. Hij staat in elk bericht, niet als bijlage.
+settings-signature-picture-detail = Een logo of foto: PNG, JPEG, GIF of WebP. Hij staat in elk bericht, niet als bijlage. Hij komt op de plek van de cursor: sleep om hem te verplaatsen en klik erop om het formaat te wijzigen.
 settings-signature-picture-add = Voeg afbeelding toe…
-settings-signature-picture-change = Wijzig…
 # On the button while the chosen file is being prepared.
 settings-signature-picture-adding = Toevoegen…
-settings-signature-picture-remove = Verwijder afbeelding
 # The Open dialog's button.
 settings-signature-picture-prompt = Kies
-# Where the picture goes, and how large it is shown.
-settings-signature-picture-placement = Plaatsing
-settings-signature-picture-beside = Naast tekst
-settings-signature-picture-above = Boven tekst
-settings-signature-picture-size = Grootte
-settings-signature-picture-small = Klein
-settings-signature-picture-medium = Middel
-settings-signature-picture-large = Groot
 # Why the file chosen could not be the picture.
 settings-signature-picture-unreadable = Het bestand kon niet worden gelezen.
 settings-signature-picture-too-large = Dat bestand is groter dan 10 MB. Kies een kleiner bestand.

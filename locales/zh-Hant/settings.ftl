@@ -376,22 +376,12 @@ settings-signature-placeholder = 撰寫你的簽名…
 # The signature's picture (a logo), in rows under its editor. It is sent inside each
 # message, not as an attachment.
 settings-signature-picture = 圖片
-settings-signature-picture-detail = 標誌或照片：PNG、JPEG、GIF 或 WebP。它會放在每封郵件裡，而不是作為附件。
+settings-signature-picture-detail = 標誌或照片：PNG、JPEG、GIF 或 WebP。它會放在每封郵件裡，而不是作為附件。它會插入到游標處：拖曳可移動，點按可調整大小。
 settings-signature-picture-add = 加入圖片…
-settings-signature-picture-change = 更換…
 # On the button while the chosen file is being prepared.
 settings-signature-picture-adding = 正在加入…
-settings-signature-picture-remove = 移除圖片
 # The Open dialog's button.
 settings-signature-picture-prompt = 選擇
-# Where the picture goes, and how large it is shown.
-settings-signature-picture-placement = 位置
-settings-signature-picture-beside = 在文字旁邊
-settings-signature-picture-above = 在文字上方
-settings-signature-picture-size = 大小
-settings-signature-picture-small = 小
-settings-signature-picture-medium = 中
-settings-signature-picture-large = 大
 # Why the file chosen could not be the picture.
 settings-signature-picture-unreadable = 無法讀取該檔案。
 settings-signature-picture-too-large = 該檔案超過 10 MB。請選擇較小的檔案。

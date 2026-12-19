@@ -393,22 +393,12 @@ settings-signature-placeholder = Napiš svůj podpis…
 # The signature's picture (a logo), in rows under its editor. It is sent inside each
 # message, not as an attachment.
 settings-signature-picture = Obrázek
-settings-signature-picture-detail = Logo nebo fotka: PNG, JPEG, GIF nebo WebP. Je přímo v každé zprávě, ne jako příloha.
+settings-signature-picture-detail = Logo nebo fotka: PNG, JPEG, GIF nebo WebP. Je přímo v každé zprávě, ne jako příloha. Vloží se na místo kurzoru: přetažením ho přesunete, kliknutím změníte velikost.
 settings-signature-picture-add = Přidat obrázek…
-settings-signature-picture-change = Změnit…
 # On the button while the chosen file is being prepared.
 settings-signature-picture-adding = Přidávám…
-settings-signature-picture-remove = Odstranit obrázek
 # The Open dialog's button.
 settings-signature-picture-prompt = Vybrat
-# Where the picture goes, and how large it is shown.
-settings-signature-picture-placement = Umístění
-settings-signature-picture-beside = Vedle textu
-settings-signature-picture-above = Nad textem
-settings-signature-picture-size = Velikost
-settings-signature-picture-small = Malý
-settings-signature-picture-medium = Střední
-settings-signature-picture-large = Velký
 # Why the file chosen could not be the picture.
 settings-signature-picture-unreadable = Soubor se nepodařilo přečíst.
 settings-signature-picture-too-large = Ten soubor má víc než 10 MB. Vyberte menší.

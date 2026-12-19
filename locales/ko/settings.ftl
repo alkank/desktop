@@ -373,22 +373,12 @@ settings-signature-placeholder = 서명 작성…
 # The signature's picture (a logo), in rows under its editor. It is sent inside each
 # message, not as an attachment.
 settings-signature-picture = 이미지
-settings-signature-picture-detail = 로고나 사진: PNG, JPEG, GIF 또는 WebP. 첨부 파일이 아니라 각 메시지 안에 들어갑니다.
+settings-signature-picture-detail = 로고나 사진: PNG, JPEG, GIF 또는 WebP. 첨부 파일이 아니라 각 메시지 안에 들어갑니다. 커서 위치에 들어갑니다. 끌어서 옮기고, 클릭해서 크기를 바꿀 수 있습니다.
 settings-signature-picture-add = 이미지 추가…
-settings-signature-picture-change = 변경…
 # On the button while the chosen file is being prepared.
 settings-signature-picture-adding = 추가 중…
-settings-signature-picture-remove = 이미지 삭제
 # The Open dialog's button.
 settings-signature-picture-prompt = 선택
-# Where the picture goes, and how large it is shown.
-settings-signature-picture-placement = 위치
-settings-signature-picture-beside = 텍스트 옆
-settings-signature-picture-above = 텍스트 위
-settings-signature-picture-size = 크기
-settings-signature-picture-small = 작게
-settings-signature-picture-medium = 보통
-settings-signature-picture-large = 크게
 # Why the file chosen could not be the picture.
 settings-signature-picture-unreadable = 파일을 읽을 수 없습니다.
 settings-signature-picture-too-large = 이 파일은 10MB를 넘습니다. 더 작은 파일을 선택하세요.
