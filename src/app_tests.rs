@@ -415,6 +415,25 @@ fn j_and_k_move_through_the_list() {
 }
 
 #[test]
+fn the_keys_come_back_to_the_list_when_the_email_that_had_them_goes() {
+    let mut app = gpui::TestAppContext::single();
+    let (_one, nimbra, cx) = open(&mut app);
+    cx.simulate_keystrokes("j");
+    let first = nimbra.read_with(cx, |nimbra, _| nimbra.selected);
+    // An email clicked has the keyboard; opening another conversation drops its view.
+    let email = cx.update(|window, cx| {
+        let email = cx.focus_handle();
+        window.focus(&email, cx);
+        email
+    });
+    drop(email);
+    nimbra.update(cx, |_, cx| cx.notify());
+    cx.run_until_parked();
+    cx.simulate_keystrokes("j");
+    assert_ne!(nimbra.read_with(cx, |nimbra, _| nimbra.selected), first);
+}
+
+#[test]
 fn e_marks_the_open_thread_done() {
     let mut app = gpui::TestAppContext::single();
     let (_one, nimbra, cx) = open(&mut app);

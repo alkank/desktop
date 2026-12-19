@@ -4533,6 +4533,13 @@ impl Nimbra {
         if !composing_elsewhere && let Some(focus) = self.pending_focus.take() {
             self.apply_focus(&focus, window, cx);
         }
+        // The keyboard never stays with nothing: an email clicked has it, and when another
+        // conversation opens its view goes, and with it what had the keyboard; the window
+        // would then take no key until clicked again. The app's own view takes it back.
+        if !composing_elsewhere && window.focused(cx).is_none() {
+            let focus = self.focus.clone();
+            self.apply_focus(&focus, window, cx);
+        }
         if let Some(after) = self.palette_after.take() {
             cx.defer_in(window, move |this, window, cx| after(this, window, cx));
         }
