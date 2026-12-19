@@ -24,6 +24,7 @@
 
 ### Fixed
 - **The keyboard keeps working after you click in an email.** With the keyboard in an email you'd clicked, moving to the next conversation with the arrows or J and K worked once, then no key did anything until you clicked the sidebar. The keys now go back to the list as the next conversation opens.
+- **A mail server with outdated encryption says so.** Connecting to a server that offers only older encryption Nimbra doesn't use (TLS 1.0 or 1.1) failed with a bare "HandshakeFailure". The error now says the server's encryption is outdated and to ask the mail provider to update it.
 - **Settings' signature Preview no longer stays under the text editor.** Going back to Text after Preview in Settings › Composing could leave a grey copy of the signature, with an Edited button, under the editor.
 - **The cursor in an empty message or signature lines up with its hint.** It stood a little higher than "Write your message…" and "Write your signature…", and the hint now comes back once everything is deleted.
 - **The window buttons show on Windows in dark mode.** With Windows set to dark mode, minimize, maximize and close in the main window's title bar could be invisible, white on a pale bar, though they still worked. The title bar is now the system's usual one, in your light or dark mode, and the sidebar shows its own colour instead of a darker one.
