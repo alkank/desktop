@@ -671,3 +671,26 @@ fn a_folder_the_server_keeps_offers_no_rename_or_delete() {
         assert!(!n.label_row_fixed(true, at("L9")));
     });
 }
+
+#[test]
+fn a_rows_menu_copies_the_link_to_its_latest_email() {
+    let mut app = gpui::TestAppContext::single();
+    let (_one, _, nimbra, cx) = launched_with(&mut app, &[server_with("me@work.example", "w1")]);
+    // Its Message-ID not known: nothing to link to.
+    let menu = right_click(&nimbra, cx, 0);
+    assert!(nimbra.read_with(cx, |n, _| !n.row_actions.contains(&RowAction::CopyLink)));
+    keys(menu, cx, "escape");
+    nimbra.update(cx, |n, _| {
+        n.mails[0].latest_message_id = Some("<w1+x@work.example>".into());
+    });
+    right_click(&nimbra, cx, 0);
+    choose(&nimbra, cx, Menu::Row(0), |n| {
+        n.row_actions.iter().position(|a| *a == RowAction::CopyLink)
+    });
+    assert_eq!(
+        cx.read_from_clipboard()
+            .and_then(|item| item.text())
+            .as_deref(),
+        Some("nimbra://message/%3Cw1%2Bx@work.example%3E")
+    );
+}

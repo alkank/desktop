@@ -60,6 +60,7 @@ actions-menu-nowhere = Ende s’ka ku të zhvendoset.
 actions-menu-copy = Kopjo
 actions-menu-open-link = Hap lidhjen
 actions-menu-copy-link = Kopjo lidhjen
+actions-link-copied = Lidhja u kopjua
 
 # The composer's signature menu.
 actions-menu-no-signature = Pa nënshkrim

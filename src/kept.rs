@@ -1729,6 +1729,7 @@ mod tests {
             labels: Vec::new(),
             message_labels: Vec::new(),
             senders: Vec::new(),
+            message_ids: Vec::new(),
             has_attachments: None,
             has_invite: None,
             people: Vec::new(),

@@ -59,6 +59,7 @@
   <provides>
     <binary>nimbra</binary>
     <mediatype>x-scheme-handler/mailto</mediatype>
+    <mediatype>x-scheme-handler/nimbra</mediatype>
   </provides>
   <supports>
     <control>pointing</control>

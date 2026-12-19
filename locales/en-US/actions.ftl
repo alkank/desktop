@@ -63,6 +63,8 @@ actions-menu-nowhere = Nowhere to move this to yet.
 actions-menu-copy = Copy
 actions-menu-open-link = Open link
 actions-menu-copy-link = Copy link
+# Said once the link to an email (`nimbra://message/…`) is copied.
+actions-link-copied = Link copied
 
 # The composer's signature menu.
 actions-menu-no-signature = No signature

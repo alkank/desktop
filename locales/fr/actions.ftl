@@ -60,6 +60,7 @@ actions-menu-nowhere = Aucun endroit où déplacer ceci pour l’instant.
 actions-menu-copy = Copier
 actions-menu-open-link = Ouvrir le lien
 actions-menu-copy-link = Copier le lien
+actions-link-copied = Lien copié
 
 # The composer's signature menu.
 actions-menu-no-signature = Aucune signature

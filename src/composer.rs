@@ -2380,6 +2380,7 @@ impl Nimbra {
             senders: Vec::new(),
             // Whether it carries an invitation and other files, as Drafts will say once
             // Gmail has the draft (by the engine's rule, so the row does not change then).
+            message_ids: Vec::new(),
             has_attachments: Some(calendars.contains(&false)),
             has_invite: Some(calendars.contains(&true)),
             people: Vec::new(),

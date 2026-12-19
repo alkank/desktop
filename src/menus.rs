@@ -38,6 +38,8 @@ pub(super) enum MessageAction {
     AiTranslate,
     /// The message as it arrived, attached to a new one (`ComposeKind::ForwardAsAttachment`).
     ForwardAsAttachment,
+    /// The link to it (`message_links`), by its Message-ID.
+    CopyLink,
     Print,
 }
 
@@ -54,6 +56,8 @@ pub(super) enum RowAction {
     DeleteForever,
     ReportSpam,
     OpenInGmail,
+    /// The link to the conversation's latest email (`message_links`).
+    CopyLink,
     /// Searches for mail related to the thread (`finder::Related`).
     Find(super::finder::Related),
 }
@@ -72,6 +76,7 @@ impl RowAction {
             RowAction::DeleteForever => ("trash", t!("actions-menu-delete-forever")),
             RowAction::ReportSpam => ("ban", t!("actions-menu-report-spam")),
             RowAction::OpenInGmail => ("link", t!("actions-menu-open-in-gmail")),
+            RowAction::CopyLink => ("link", t!("actions-menu-copy-link")),
             RowAction::Find(related) => (related_icon(related), t!("actions-menu-find-subject")),
         }
     }
@@ -2247,6 +2252,9 @@ impl Nimbra {
                 if !many && !self.is_demo() && self.gmail_at(index) {
                     actions.push(RowAction::OpenInGmail);
                 }
+                if !many && self.mails[index].message_id().is_some() {
+                    actions.push(RowAction::CopyLink);
+                }
                 // Outlook's Find Related, for one thread: what it would search is said.
                 let person = (!many)
                     .then(|| {
@@ -2869,6 +2877,13 @@ impl Nimbra {
                 "forward",
                 t!("actions-menu-forward-attachment"),
             ));
+            if nimbra_core::links::message_link(&header.message_id).is_some() {
+                items.push((
+                    MessageAction::CopyLink,
+                    "link",
+                    t!("actions-menu-copy-link"),
+                ));
+            }
         }
         if !draft && crate::ai::settings::load().ready() && mail.loaded {
             items.push((
@@ -3105,6 +3120,11 @@ impl Nimbra {
                 Some(MessageAction::ForwardAsAttachment) => {
                     self.forward_message_as_attachment(at, cx)
                 }
+                Some(MessageAction::CopyLink) => {
+                    if let Some(header) = self.message_header_at(at) {
+                        self.copy_message_link(&header.message_id, cx);
+                    }
+                }
                 Some(MessageAction::Print) => {
                     self.print_chosen(crate::print::Scope::Message, Some(at), cx)
                 }
@@ -3262,7 +3282,7 @@ impl Nimbra {
             RowAction::Trash | RowAction::DeleteForever => self.trash(cx),
             RowAction::ReportSpam => self.remove_selected(mail::Change::Spam, cx),
             // Offered for one thread only.
-            RowAction::OpenInGmail | RowAction::Find(_) => {}
+            RowAction::OpenInGmail | RowAction::CopyLink | RowAction::Find(_) => {}
         }
     }
 
@@ -3303,6 +3323,12 @@ impl Nimbra {
                 }
             }
             RowAction::OpenInGmail => self.open_in_gmail_at(row, cx),
+            RowAction::CopyLink => {
+                let id = self.mails.get(row).and_then(|m| m.message_id());
+                if let Some(id) = id.map(str::to_string) {
+                    self.copy_message_link(&id, cx);
+                }
+            }
             RowAction::Find(related) => self.find_related(row, related, cx),
         }
         cx.notify();

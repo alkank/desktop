@@ -59,6 +59,7 @@ actions-menu-nowhere = 目前沒有可移動到的位置。
 actions-menu-copy = 拷貝
 actions-menu-open-link = 打開連結
 actions-menu-copy-link = 拷貝連結
+actions-link-copied = 已拷貝連結
 
 # The composer's signature menu.
 actions-menu-no-signature = 無簽名

@@ -59,6 +59,7 @@ actions-menu-nowhere = 移動先がまだありません。
 actions-menu-copy = コピー
 actions-menu-open-link = リンクを開く
 actions-menu-copy-link = リンクをコピー
+actions-link-copied = リンクをコピーしました
 
 # The composer's signature menu.
 actions-menu-no-signature = 署名なし

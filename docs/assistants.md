@@ -78,6 +78,7 @@ Accounts are named by their email address.
 | `list_threads`     | Read   | A page of a mailbox, newest first, with a cursor.               |
 | `search_threads`   | Read   | Gmail-style search in one account or every readable one.        |
 | `read_thread`      | Read   | A thread's messages as plain text, quoted history left out.     |
+| `read_link`        | Read   | The thread of the email a link names ([Links](#links-to-an-email)), from whichever allowed account has it. |
 | `list_attachments` | Read   | Names, types and sizes of a thread's files.                     |
 | `get_attachment`   | Read   | Small text and pictures inline; larger files saved (up to 50 MB). |
 | `change_threads`   | Triage | Archive, unarchive, trash, untrash, star, unstar, read, unread. |
@@ -86,6 +87,16 @@ Accounts are named by their email address.
 | `update_draft`     | Drafts | Changes a draft it wrote, and adds or takes off its files.      |
 | `delete_draft`     | Drafts | Deletes a draft it wrote.                                       |
 | `send_draft`       | Send   | Asks you to send a draft it wrote.                              |
+
+## Links to an email
+
+Every thread and message an assistant reads carries its `link` (`nimbra://message/…`), the
+link **Copy link** gives in Nimbra: the email's Message-ID, so it holds through moves
+between folders and on every device. An assistant can put it in a to-do or an issue it
+writes, and clicking it opens the email in Nimbra. `read_link` takes a link you paste and
+reads that email's thread from whichever account you allowed has it: Nimbra asks each
+readable account in turn, its server for older mail, and stops at the first that has it.
+A link names an email and nothing else, so `read_link` only reads.
 
 ## Files
 

@@ -482,6 +482,11 @@ impl Nimbra {
             // As Ctrl+Q: what has to be finished first still is (`finish_before_quit`).
             Event::Tray(crate::tray::Clicked::Quit) => cx.quit(),
             Event::OpenUrls(urls) => {
+                // A link to an email opens it in a window of its own (`message_links`).
+                if let Some(link) = urls.iter().find(|url| nimbra_core::links::is_link(url)) {
+                    self.open_message_link(link, cx);
+                    return;
+                }
                 // One composer at a time: the first link is the one opened.
                 if let Some(link) = urls.into_iter().find(|url| crate::mailto::is_mailto(url)) {
                     // A script's link may say which of the user's addresses to write from.

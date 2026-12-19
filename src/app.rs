@@ -83,6 +83,9 @@ mod mailbox;
 
 #[path = "kept.rs"]
 mod kept;
+// Links to an email (`nimbra://message/…`): opening one from another app, and Copy link.
+#[path = "message_links.rs"]
+mod message_links;
 // The last account's mail, read at launch while the window is made.
 #[path = "prefetch.rs"]
 mod prefetch;
@@ -3254,11 +3257,16 @@ impl Nimbra {
         cx.notify();
     }
 
-    /// A conversation in a window of its own (brought forward if it already has one).
+    /// The list's conversation at `i` in a window of its own (`open_mail_window`).
     fn open_message_window(&mut self, i: usize, cx: &mut Context<Self>) {
-        let Some(mail) = self.mails.get(i).cloned() else {
-            return;
-        };
+        if let Some(mail) = self.mails.get(i).cloned() {
+            self.open_mail_window(mail, cx);
+        }
+    }
+
+    /// A conversation in a window of its own (brought forward if it already has one): one
+    /// of the list, or one a link named (`message_links`), from any account (`mail.account`).
+    pub(super) fn open_mail_window(&mut self, mail: Mail, cx: &mut Context<Self>) {
         let key = message_window::key_of(&mail);
         self.message_windows
             .retain(|handle| handle.read(cx).is_ok());

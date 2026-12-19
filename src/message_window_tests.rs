@@ -200,3 +200,40 @@ fn cmd_w_closes_the_window_and_the_thread_stays() {
     assert!(asked_of(&work, "w1").is_empty());
     assert_eq!(rows(&nimbra, cx), ["w1"]);
 }
+
+#[test]
+fn a_link_to_an_email_opens_its_conversation_in_a_window_of_its_own() {
+    let mut app = gpui::TestAppContext::single();
+    let fake = server_with("me@work.example", "w0");
+    let mut linked = nimbra_core::testing::Fake::thread("w1", &["INBOX"], 2_000);
+    linked.message_ids = vec!["<first@x.test>".into(), "<w1@x.test>".into()];
+    fake.add(linked);
+    let (_one, _, nimbra, cx) = launched_with(&mut app, &[fake]);
+    // From another app (a to-do, a note): its conversation, by any of its emails.
+    nimbra.update(cx, |n, cx| {
+        n.open_message_link("nimbra://message/%3Cfirst%40x.test%3E", cx)
+    });
+    cx.run_until_parked();
+    let opened = nimbra
+        .read_with(cx, |n, _| n.message_windows.last().copied())
+        .expect("the conversation opens in a window of its own");
+    assert_eq!(
+        opened.read_with(cx, |w, _| w.key().to_string()).unwrap(),
+        "w1"
+    );
+    // In no account: said, and nothing opens. Nor does a link this version can't read.
+    for (link, said) in [
+        (
+            "nimbra://message/%3Cnobody%40x.test%3E",
+            t!("system-link-not-found"),
+        ),
+        ("nimbra://thread/w1", t!("system-link-not-understood")),
+    ] {
+        nimbra.update(cx, |n, cx| n.open_message_link(link, cx));
+        cx.run_until_parked();
+        nimbra.read_with(cx, |n, _| {
+            assert_eq!(n.message_windows.len(), 1, "{link}");
+            assert_eq!(n.notice.as_ref(), Some(&said), "{link}");
+        });
+    }
+}

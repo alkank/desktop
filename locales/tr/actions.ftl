@@ -60,6 +60,7 @@ actions-menu-nowhere = Henüz taşınacak bir yer yok.
 actions-menu-copy = Kopyala
 actions-menu-open-link = Bağlantıyı aç
 actions-menu-copy-link = Bağlantıyı kopyala
+actions-link-copied = Bağlantı kopyalandı
 
 # The composer's signature menu.
 actions-menu-no-signature = İmza yok
